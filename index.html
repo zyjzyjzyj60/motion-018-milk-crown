@@ -1,0 +1,749 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0b0e12"><title>Milk Crown. — Motion Studies / No.018</title>
+<!-- 原创离线研究。设计与物理来源见 CREDITS.md。Khronos PBR Neutral 的 WGSL 改写依据 Apache-2.0，Copyright 2024 The Khronos Group, Inc.，完整许可随本文件附于文末。 -->
+<style>
+/* Coolors 配色：https://coolors.co/0b0e12-181d24-f4eee3-eac58d-9bcdd6 */
+:root{--bg:#0B0E12;--surface:#181D24;--ink:#F4EEE3;--accent:#EAC58D;--accent-2:#9BCDD6;color-scheme:dark}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px system-ui,sans-serif}canvas{position:fixed;inset:0;width:100%;height:100%;touch-action:none}#fatal{position:fixed;inset:0;display:grid;place-content:center;text-align:center;background:var(--bg);z-index:9;padding:28px}#fatal[hidden]{display:none}button{font:inherit;cursor:pointer}
+
+html,body{height:100%;overflow:hidden}#work{display:grid;grid-template-rows:minmax(0,1fr) auto;height:100%;height:100dvh}#field{position:relative;min-height:0;overflow:hidden;background:var(--bg)}canvas{position:absolute}
+.mast{position:absolute;inset:0 0 auto;pointer-events:none;padding:clamp(18px,3.4vw,56px) clamp(18px,4vw,68px) 0;background:linear-gradient(#0b0e12a8,transparent)}
+.byline,.instrument,.readouts,.panelTop,.actions,.settings,.hint{display:flex;align-items:center}.byline{gap:14px;color:var(--accent);font:600 10px/1.4 system-ui;letter-spacing:.17em;text-transform:uppercase}.byline:after{content:"";flex:1;border-top:1px solid #f4eee32a}.mast h1,#fatal h2{font:italic 400 clamp(54px,7.2vw,112px)/.97 "Iowan Old Style",Georgia,serif;letter-spacing:-.064em;margin:14px 0 0}.instrument{position:absolute;right:4vw;top:calc(clamp(18px,3.4vw,56px) + 31px);flex-direction:column;align-items:flex-end;gap:4px;color:var(--ink)}.instrument span,.readouts small,.panelTop h2,.settings label>span,.hint{font-size:10px;font-weight:600;letter-spacing:.12em;text-transform:uppercase}.instrument output{font-variant-numeric:tabular-nums;font-size:14px;letter-spacing:.055em;color:var(--accent)}
+#panel{background:var(--surface);z-index:1;padding:0 clamp(17px,3.3vw,54px);border-top:1px solid #42474d}.panelTop{min-height:49px;gap:26px}.panelTop h2{color:var(--accent);margin:0}.readouts{margin:0;gap:20px;flex:1}.readouts div{display:flex;align-items:baseline;gap:6px;white-space:nowrap}.readouts dt{font-size:11px;color:#c1c6cd}.readouts dd{margin:0;font-size:12px;font-variant-numeric:tabular-nums}
+button,select{font:500 13px/1.2 system-ui;color:var(--ink);border-radius:4px;border:1px solid #63686c;background:transparent;padding:9px 14px;min-height:36px}button:hover,select:hover{border-color:var(--accent)}button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid var(--accent-2);outline-offset:3px}button:active{transform:translateY(1px)}
+#drop{background:var(--accent);border-color:var(--accent);color:var(--bg);padding-inline:23px}#fold,#clean{color:var(--accent-2);font-size:12px;min-height:36px;background:none;border:0;padding:7px 0}.controlBody{border-top:1px solid #ffffff21;padding:12px 0 10px;display:grid;grid-template-columns:auto minmax(160px,1fr);gap:8px 24px;align-items:center}.actions{gap:6px;flex-wrap:wrap}.settings{justify-content:flex-end;gap:20px}.settings label{display:flex;gap:8px;align-items:center}.settings label>span{color:#c1c6cd;font-size:9px}.settings select{background:var(--bg);min-width:92px}.settings input{accent-color:var(--accent);width:clamp(84px,9vw,160px)}.settings output{font-size:11px;white-space:nowrap}.hint{grid-column:1/-1;min-height:18px;color:#c1c6cd;text-transform:none;letter-spacing:.01em;font-weight:400;font-size:11px;justify-content:space-between;gap:8px}.hint kbd{font:inherit;color:var(--ink)}#message{color:var(--accent-2)}.collapsed .controlBody,[hidden]{display:none!important}
+body.clean #panel,body.clean .mast{display:none}body.clean #field{grid-row:1/-1}#escape{display:none;position:absolute;right:18px;bottom:18px;color:var(--ink);background:var(--bg)}body.clean.showExit #escape,body.clean #escape:focus-visible{display:block}
+#fatal h2{font-size:clamp(35px,6vw,76px)}#fatal p{max-width:48ch;margin:20px auto}#fatal button{justify-self:center}
+@media(max-width:960px){.controlBody{grid-template-columns:1fr}.settings{justify-content:flex-start}.readouts{gap:12px}.panelTop{gap:16px}.hint{display:block}.settings{flex-wrap:wrap}}
+@media(max-width:640px){.mast{padding:22px 20px 0}.mast h1{font-size:55px;max-width:70%}.byline{font-size:9px}.instrument{right:20px;top:52px}.instrument span{font-size:8px}.instrument output{font-size:12px}#panel{padding:0 14px;max-height:52dvh;overflow:auto}.panelTop{gap:11px;min-height:49px;flex-wrap:wrap}.panelTop h2{font-size:9px}.readouts{gap:10px}.readouts div:nth-child(2),.readouts div:nth-child(4){display:none}.readouts dt,.readouts dd{font-size:10px}.panelTop #clean{display:none}.actions button{min-height:40px;padding:8px 10px}.settings{gap:8px 14px}.settings label{gap:6px}.settings select{min-width:68px;font-size:12px;padding:7px 2px}.settings input{width:80px}.settings label>span{letter-spacing:.03em}.controlBody{padding-top:9px}.hint{line-height:1.6}.wideHelp{display:none}#touchClean{display:inline-block!important}}
+@media(max-width:640px){#panel:not(.collapsed) .panelTop{display:grid;grid-template-columns:1fr auto;gap:0 8px;padding-top:6px}#panel:not(.collapsed) .readouts{grid-column:1/-1;grid-row:2;padding:0 0 8px;justify-content:space-between}#panel:not(.collapsed) .readouts div{display:flex}#panel:not(.collapsed) #fold{grid-column:2;grid-row:1}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto}}
+</style></head><body><main id="work"><section id="field"><canvas aria-label="Milk drop and shallow dish"></canvas>
+<header class="mast"><div class="byline">Motion Studies / No.018</div><h1>Milk Crown.</h1><div class="instrument"><span>Simulation time</span><output id="clock">0.000 s</output><span id="rate"></span></div></header><button id="escape">Exit Clean Play</button></section>
+<section id="panel" aria-label="Experiment controls"><div class="panelTop"><h2>Experiment</h2><dl class="readouts">
+<div><dt>Height</dt><dd id="height">6.00 D</dd></div><div><dt>Particles</dt><dd id="count">—</dd></div><div><dt>FPS</dt><dd id="fps">—</dd></div><div><dt>Scale</dt><dd id="scale">75%</dd></div></dl><button id="clean">Clean Play</button><button aria-controls="controls" aria-expanded="true" id="fold">Hide controls</button></div>
+<div id="controls" class="controlBody"><div class="actions"><button id="drop">Drop</button><button id="lift">Lift drop</button><button id="replay">Replay</button><button id="pause">Pause</button><button id="reset">Reset</button><button id="touchClean" hidden>Clean Play</button></div>
+<div class="settings"><label><span>Playback Speed</span><select id="speed"><option value="auto">Auto</option><option value="1">1×</option><option value=".5">1/2×</option><option value=".25">1/4×</option><option value=".125">1/8×</option></select></label><label><span>Liquid Depth</span><input id="depth" type="range" min=".35" max=".95" step=".05" value=".65" aria-description="Changing depth refills the dish"><output id="depthOut">0.65 D</output></label></div>
+<div class="hint"><span>Drag the drop to lift or move it. Tap the milk to aim. <span class="wideHelp">Right-drag to orbit · Wheel to zoom · Space pause · R reset · H Clean Play.</span> Depth changes refill the dish.</span><span id="message" role="status"></span></div></div></section></main>
+<section id="fatal" role="status"><h2>Preparing the experiment…</h2><p></p><button hidden onclick="location.reload()">Try again</button></section>
+<script>
+'use strict';
+const canvas=document.querySelector('canvas'),fatal=document.querySelector('#fatal');
+const defaultHeight=6;
+const cap=131072, spacing=.10, support=1.65*spacing, iterations=3, substeps=3, dt=1/(60*substeps), gravity=32;
+const maxCorrection=.085*spacing, skin=2*iterations*maxCorrection+.001, cellSize=support+skin;
+const nx=Math.ceil(10.5/cellSize),ny=Math.ceil(12/cellSize),cells=nx*nx*ny,blocks=Math.ceil(cells/256), slots=96;
+const reduced=matchMedia('(prefers-reduced-motion:reduce)'),lab=new URLSearchParams(location.search).has('lab');
+const grey=lab&&new URLSearchParams(location.search).has('grey');
+const S={n:0,pool:0,depth:.65,height:defaultHeight,x:0,z:0,held:-1,tick:0,age:0,drops:0,paused:false,auto:false,speed:1,angle:0,elev:20*Math.PI/180,dist:6.6,scale:.75,frames:0,raf:0,fps:0,gpuMs:0,lost:false};
+const restZero=new Uint32Array(4);
+let dev,adapter,ctx,fmt,sim,render,buf={},timing,rafId,pending=0,last=0,acc=0;
+const clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
+const u=new Float32Array(16),camera=new Float32Array(32),pack=new Float32Array(cap*4);
+let dropOffsets,dropWrite,zeroDrop,ready=false;
+function stop(title,msg){S.lost=true;cancelAnimationFrame(rafId);fatal.hidden=false;fatal.querySelector('h2').textContent=title;fatal.querySelector('p').textContent=msg;fatal.querySelector('button').hidden=false}
+function buffer(name,size,usage){return dev.createBuffer({label:name,size,usage})}
+function boundedGrid(){
+ const k=spacing/support;let density=0;
+ for(let i=-2;i<=2;i++)for(let j=-2;j<=2;j++)for(let l=-2;l<=2;l++)density+=Math.max(0,1-k*k*(i*i+j*j+l*l))**3;
+ return 1/density;
+}
+const kernelUnit=boundedGrid();
+function initBuffers(){
+ const U=GPUBufferUsage,storage=U.STORAGE|U.COPY_DST|U.COPY_SRC;
+ for(const [name,bytes] of Object.entries({p:cap*16,v:cap*16,a:cap*16,b:cap*16,mult:cap*8,
+ counts:cells*4,base:(cells+1)*4,blocks:blocks*4,sorted:cap*4,neighbors:cap*slots*4,degree:cap*4,visual:cap*16,axes:cap*16,restState:16,diag:cap*4,wake:cells*4,halo:cells*4}))buf[name]=buffer(name,bytes,storage);
+ buf.u=buffer('模型参数',64,U.UNIFORM|U.COPY_DST);buf.camera=buffer('摄影机',128,U.UNIFORM|U.COPY_DST);
+ buf.read=buffer('显式诊断快照',cap*40,U.MAP_READ|U.COPY_DST);
+ const points=[];
+ for(let j=-5;j<=5;j++)for(let k=-5;k<=5;k++)for(let i=-5;i<=5;i++){
+  const x=(i+.25)*spacing,y=(j+.25)*spacing,z=(k+.25)*spacing;
+  if(Math.hypot(x,y,z)<=.5)points.push(x,y,z,0);
+ }
+ dropOffsets=new Float32Array(points);dropWrite=new Float32Array(points.length);zeroDrop=new Float32Array(points.length);for(let i=3;i<points.length;i+=4)zeroDrop[i]=1;
+}
+function sync(){u[0]=S.n;u[1]=S.held<0?cap:S.held;u[2]=S.depth;u[3]=S.pool;dev.queue.writeBuffer(buf.u,0,u)}
+function resetPool(depth=.65){
+ dev.queue.writeBuffer(buf.restState,0,restZero);S.depth=depth;S.n=0;S.tick=0;S.drops=0;S.held=-1;S.age=0;S.auto=false;acc=0;
+ const layers=Math.max(1,Math.round(depth/spacing)),dy=depth/layers;
+ // 各层以相同的体积质量采样；扰动取决于格点，重播不读取随机时钟。
+ let seed=18371;const noise=()=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296-.5};
+ for(let j=0;j<layers;j++)for(let k=-50;k<=50;k++)for(let i=-50;i<=50;i++){
+  const x=i*spacing,z=k*spacing;if(x*x+z*z>(5-spacing*.48)**2)continue;
+  const n=S.n++*4,px=x+noise()*.002,pz=z+noise()*.002;
+  const inside=Math.min(1,(5-spacing*.48)/Math.max(.001,Math.hypot(px,pz)));
+  pack[n]=px*inside;pack[n+1]=Math.max(spacing*.48,(j+.5)*dy);pack[n+2]=pz*inside;pack[n+3]=0;
+ }
+ S.pool=S.n;dev.queue.writeBuffer(buf.p,0,pack,0,S.n*4);for(let j=3;j<S.n*4;j+=4)pack[j]=pack[j-2]>depth-dy?.141:-.141;dev.queue.writeBuffer(buf.visual,0,pack,0,S.n*4);for(let j=0;j<S.n*4;j+=4){pack[j]=0;pack[j+1]=1;pack[j+2]=0;pack[j+3]=.051}dev.queue.writeBuffer(buf.axes,0,pack,0,S.n*4);pack.fill(0,0,S.n*4);dev.queue.writeBuffer(buf.v,0,pack,0,S.n*4);u[4]=dy/spacing;sync();
+}
+function writeDrop(){
+ for(let i=0;i<dropOffsets.length;i+=4){dropWrite[i]=dropOffsets[i]+S.x;dropWrite[i+1]=dropOffsets[i+1]+S.depth+S.height+.5;dropWrite[i+2]=dropOffsets[i+2]+S.z;dropWrite[i+3]=S.drops}
+ dev.queue.writeBuffer(buf.p,S.held*16,dropWrite);dev.queue.writeBuffer(buf.v,S.held*16,zeroDrop);
+ for(let i=0;i<dropWrite.length;i+=4){const x=dropOffsets[i],y=dropOffsets[i+1],z=dropOffsets[i+2],r=Math.hypot(x,y,z);const t=r>.35?.405/r:1;dropWrite[i]=S.x+x*t;dropWrite[i+1]=S.depth+S.height+.5+y*t;dropWrite[i+2]=S.z+z*t;dropWrite[i+3]=.143}
+ dev.queue.writeBuffer(buf.visual,S.held*16,dropWrite);
+ for(let i=0;i<dropWrite.length;i+=4){const r=Math.hypot(dropOffsets[i],dropOffsets[i+1],dropOffsets[i+2]);for(let k=0;k<3;k++)dropWrite[i+k]=dropOffsets[i+k]/r;dropWrite[i+3]=.087}dev.queue.writeBuffer(buf.axes,S.held*16,dropWrite);
+}
+const dropBudget=16, releases=new Float32Array(dropBudget*4);
+function freeSpace(count=S.drops){for(let j=0;j<count;j++){const k=j*4,t=(S.tick-releases[k])/60,h=releases[k+1]-gravity*t*t*.5;if(h<-.75)continue;if(Math.hypot(S.x-releases[k+2],S.z-releases[k+3],S.height-h)<1.02)return false}return true}
+function addHeld(){
+ if(S.held>=0)return true;
+ if(S.drops>=dropBudget||S.n+dropOffsets.length/4>cap){notice('Drop limit reached. Replay or reset to refill the dish.');return false}
+ if(!freeSpace()){notice('Give the previous drop room to fall.');return false}
+ S.held=S.n;S.drops++;S.n+=dropOffsets.length/4;writeDrop();sync();return true;
+}
+let trial={height:defaultHeight,depth:.65,x:0,z:0},contactTick=0;
+function release(automatic=false){if(!addHeld())return false;if(!freeSpace(S.drops-1)){notice('Move the drop away from the previous release.');return false}dev.queue.writeBuffer(buf.v,S.held*16,zeroDrop);trial={height:S.height,depth:S.depth,x:S.x,z:S.z};const k=(S.drops-1)*4;releases[k]=S.tick;releases[k+1]=S.height;releases[k+2]=S.x;releases[k+3]=S.z;S.held=-1;S.age=0;S.auto=automatic;contactTick=Math.sqrt(2*S.height/gravity)*60;sync();return true}
+function notice(msg){const el=document.getElementById('message');if(el)el.textContent=msg}
+async function moduleFor(label,code){
+ const module=dev.createShaderModule({label,code}),info=await module.getCompilationInfo();
+ const bad=info.messages.filter(m=>m.type==='error');if(bad.length)throw Error(label+' '+bad.map(m=>m.lineNum+': '+m.message).join('\n'));return module;
+}
+const pre=`
+struct Params {count:f32, held:f32, depth:f32, pool:f32, mass:f32}
+@group(0) @binding(0) var<uniform> u:Params;
+const H=${support};const SKIN=${skin};const CELL=${cellSize};const NX=${nx}u;const NY=${ny}u;
+const CELLS=${cells}u;const BLOCKS=${blocks}u;const SLOTS=${slots}u;const DT=${dt};const G=${gravity};
+const W0=${kernelUnit};const EPS=0.00000001;const RADIUS=5.;const MARGIN=${spacing*.48};
+@group(0) @binding(1) var<storage,read_write> p:array<vec4f>;
+@group(0) @binding(2) var<storage,read_write> vel:array<vec4f>;
+@group(0) @binding(3) var<storage,read_write> a:array<vec4f>;
+@group(0) @binding(4) var<storage,read_write> b:array<vec4f>;
+@group(0) @binding(5) var<storage,read_write> counts:array<atomic<u32>>;
+@group(0) @binding(6) var<storage,read_write> base:array<u32>;
+@group(0) @binding(7) var<storage,read_write> sums:array<u32>;
+@group(0) @binding(8) var<storage,read_write> sorted:array<u32>;
+@group(0) @binding(9) var<storage,read_write> neighbors:array<u32>;
+@group(0) @binding(10) var<storage,read_write> degree:array<u32>;
+@group(0) @binding(11) var<storage,read_write> mult:array<vec2f>;
+@group(0) @binding(12) var<storage,read_write> diag:array<f32>;
+@group(0) @binding(13) var<storage,read_write> wake:array<atomic<u32>>;
+@group(0) @binding(14) var<storage,read_write> halo:array<u32>;
+@group(0) @binding(15) var<storage,read_write> visual:array<vec4f>;
+@group(0) @binding(16) var<storage,read_write> axes:array<vec4f>;
+@group(0) @binding(17) var<storage,read_write> restState:array<atomic<u32>>;
+const SLEEP=4294967295u;
+fn cell(v:vec3f)->vec3u{return vec3u(clamp(floor((v+vec3f(5.25,0,5.25))/CELL),vec3f(0),vec3f(f32(NX-1u),f32(NY-1u),f32(NX-1u))));}
+fn key(c:vec3u)->u32{return c.x+NX*(c.z+NX*c.y);}
+fn project(q:vec3f)->vec3f{let r=length(q.xz);let f=min(1.,(RADIUS-MARGIN)/max(.001,r));return vec3f(q.x*f,max(MARGIN,q.y),q.z*f);}
+fn addr(i:u32,k:u32)->u32{return (i/32u*SLOTS+k)*32u+(i%32u);}
+fn kernel(r2:f32)->f32{let q=max(0.,1.-r2/(H*H));return W0*q*q*q;}
+fn gradient(d:vec3f,r2:f32)->vec3f{let q=max(0.,1.-r2/(H*H));return (-6.*W0/(H*H))*q*q*d;}
+// Poly6 在平面外半空间的积分以及对内向距离的一阶导数。
+fn capMass(dist:f32)->vec2f{let t=clamp(dist/H,0.,1.);let s=t*t;let c=max(0.,1.-s);
+ return vec2f(.5-1.23046875*t*(1.+s*(-1.3333333+s*(1.2+s*(-.57142857+s*.11111111)))),-1.23046875/H*c*c*c*c);}
+fn boundary(q:vec3f)->vec4f{let floorCap=capMass(q.y);let r=length(q.xz);let wall=capMass(RADIUS-r);
+ let inward=-q.xz/max(r,.0001);return vec4f(inward.x*wall.y,floorCap.y,inward.y*wall.y,floorCap.x+wall.x);}
+`;
+async function makeSim(){
+ const wg='@compute @workgroup_size(128) fn main(@builtin(global_invocation_id) id:vec3u)', guard='let i=id.x;if(i>=u32(u.count)){return;}';
+ const normal=(s)=>wg+'{'+guard+s+'}';
+ const stages=[];
+ async function make(label,code,bindings){
+  const module=await moduleFor(label,pre+code);
+  const pipe=await dev.createComputePipelineAsync({label,layout:'auto',compute:{module,entryPoint:'main'}});
+  const makeGroup=(map)=>dev.createBindGroup({layout:pipe.getBindGroupLayout(0),entries:map.map(([binding,name])=>({binding,resource:{buffer:buf[name]}}))});
+  const names=['u','p','v','a','b','counts','base','blocks','sorted','neighbors','degree','mult','diag','wake','halo','visual','axes','restState'];
+  const m=bindings.map(b=>[b,names[b]]),rev=m.map(([b,n])=>[b,b===3?'b':b===4?'a':n]);
+  stages.push({pipe,groups:[makeGroup(m),makeGroup(rev)]});
+ }
+ await make('重力与预测',normal(`let v=p[i];var q=v.xyz;if(i<u32(u.held) && vel[i].w>0.){q=project(q+vel[i].xyz*DT+vec3f(0.,-G*DT*DT,0.));}a[i]=vec4f(q,v.w);`),[0,1,2,3]);
+ await make('清空网格',wg+'{if(id.x<CELLS){atomicStore(&counts[id.x],0u);atomicStore(&wake[id.x],0u);}}',[5,13]);
+ await make('均匀网格计数',normal('let k=key(cell(a[i].xyz));atomicAdd(&counts[k],1u);if(vel[i].w>0. && (length(vel[i].xyz)>.34 || a[i].y>u.depth+.08)){atomicStore(&wake[k],1u);}'),[0,2,3,5,13]);
+ await make('Blelloch 分块排他前缀和',`var<workgroup> tile:array<u32,256>;@compute @workgroup_size(128) fn main(@builtin(local_invocation_index) l:u32,@builtin(workgroup_id) g:vec3u){
+ let start=g.x*256u;let j=l*2u;tile[j]=0u;tile[j+1u]=0u;
+ if(start+j<CELLS){tile[j]=atomicLoad(&counts[start+j]);}if(start+j+1u<CELLS){tile[j+1u]=atomicLoad(&counts[start+j+1u]);}
+ workgroupBarrier();for(var s=1u;s<256u;s*=2u){let t=(l+1u)*2u*s-1u;if(t<256u){tile[t]+=tile[t-s];}workgroupBarrier();}
+ if(l==0u){sums[g.x]=tile[255];tile[255]=0u;}workgroupBarrier();
+ for(var s=128u;s>0u;s/=2u){let t=(l+1u)*2u*s-1u;if(t<256u){let w=tile[t-s];tile[t-s]=tile[t];tile[t]+=w;}workgroupBarrier();}
+ if(start+j<CELLS){base[start+j]=tile[j];}if(start+j+1u<CELLS){base[start+j+1u]=tile[j+1u];}}`,[5,6,7]);
+ await make('块总和',`@compute @workgroup_size(1) fn main(){var q=0u;for(var k=0u;k<BLOCKS;k++){let v=sums[k];sums[k]=q;q+=v;}base[CELLS]=q;}`,[6,7]);
+ await make('网格偏移',wg+'{let i=id.x;if(i<CELLS){base[i]+=sums[i/256u];let occupied=atomicLoad(&counts[i])>0u;atomicStore(&counts[i],0u);let c=vec3i(vec3u(i%NX,i/(NX*NX),(i/NX)%NX));var touched=0u;if(occupied){for(var y=max(0,c.y-1);y<=min(i32(NY)-1,c.y+1);y++){for(var z=max(0,c.z-1);z<=min(i32(NX)-1,c.z+1);z++){for(var x=max(0,c.x-1);x<=min(i32(NX)-1,c.x+1);x++){touched|=atomicLoad(&wake[key(vec3u(u32(x),u32(y),u32(z)))]);}}}}halo[i]=touched;}}',[5,6,7,13,14]);
+ await make('粒子散射',normal('let k=key(cell(a[i].xyz));sorted[base[k]+atomicAdd(&counts[k],1u)]=i;'),[0,3,5,6,8]);
+ const traverse=(action)=>`let lo=cell(q-vec3f(CELL));let hi=cell(q+vec3f(CELL));
+ for(var y=lo.y;y<=hi.y;y++){for(var z=lo.z;z<=hi.z;z++){let first=key(vec3u(lo.x,y,z));let last=key(vec3u(hi.x,y,z))+1u;
+ for(var k=base[first];k<base[last];k++){let j=sorted[k];${action}}}}`;
+ await make('Verlet 邻居及覆盖余量',normal(`let q=a[i].xyz;if(halo[key(cell(q))]==0u && vel[i].w==0.){degree[i]=SLEEP;return;}var n=0u;${traverse('if(i!=j && dot(q-a[j].xyz,q-a[j].xyz)<CELL*CELL){if(n<SLOTS){neighbors[addr(i,n)]=j;}n++;}')}degree[i]=n;`),[0,2,3,6,8,9,10,14]);
+ const loop=(op)=>`if(degree[i]>SLOTS){${traverse('if(j!=i){let d=q-a[j].xyz;let r2=dot(d,d);if(r2<H*H){'+op+'}}')}}else{for(var k=0u;k<degree[i];k++){let j=neighbors[addr(i,k)];let d=q-a[j].xyz;let r2=dot(d,d);if(r2<H*H){${op}}}}`;
+ await make('PBF Jacobi 密度乘子',normal(`if(degree[i]==SLEEP){mult[i]=vec2f(0.,1.);return;}let q=a[i].xyz;let edge=boundary(q);var rho=W0*u.mass+edge.w;var gi=edge.xyz;var sum=0.;${loop('let grad=gradient(d,r2)*u.mass;rho+=kernel(r2)*u.mass;gi+=grad;sum+=dot(grad,grad);')}
+ let c=clamp(rho-1.,-.006,.65);mult[i]=vec2f(-c/(dot(gi,gi)+sum+12.),rho);`),[0,3,6,8,9,10,11]);
+ await make('PBF Jacobi 修正与边界投影',normal(`if(degree[i]==SLEEP){b[i]=a[i];return;}let q=a[i].xyz;let li=mult[i].x;var dp=boundary(q).xyz*li;
+ ${loop('let w=kernel(r2)/W0;let w2=w*w;let sc=-.00027*w2*w2;dp+=(li+mult[j].x+sc)*gradient(d,r2)*u.mass;')}
+ dp*=min(1.,${maxCorrection}/max(.000001,length(dp)));b[i]=vec4f(select(q,project(q+dp),i<u32(u.held)),a[i].w);`),[0,3,4,6,8,9,10,11]);
+ await make('重建速度',normal('let d=(a[i].xyz-p[i].xyz)/DT;b[i]=vec4f(d,0.);p[i]=a[i];diag[i]=mult[i].y;'),[0,1,3,4,11,12]);
+ await make('XSPH 邻域速度平滑',normal(`if(degree[i]==SLEEP){vel[i]=vec4f(0.);return;}let q=a[i].xyz;let v=b[i].xyz;var dv=vec3f(0);${loop('dv+=kernel(r2)*(b[j].xyz-v);')}
+ var v1=v+.045*dv;// 连续安静的受支撑粒子逐步消散亚粒距噪声，新碰撞会再次唤醒。
+ let supported=q.y<u.depth+.015 && mult[i].y>.84;let quiet=supported && length(v1)<.68;
+ let age=select(1.,min(64.,max(1.,vel[i].w)+1.),quiet);if(age>19.){v1*=.82;}
+ let rest=supported && (length(v1)<.105 || (age>29. && length(v1)<.44));
+ if(rest){v1=vec3f(0.);}vel[i]=vec4f(v1,select(age,0.,rest));`),[0,2,3,4,6,8,9,10,11]);
+ // 核加权重心和自由表面法线仅用于各向异性重建，物理位置从不回写。
+ await make('表面粒子椭球',normal(`if(i>=u32(u.held)){return;}let q=p[i].xyz;
+ if(degree[i]==SLEEP){return;}var mean=vec3f(0);var weight=0.;var num=0.;
+ for(var k=0u;k<min(degree[i],SLOTS);k++){let j=neighbors[addr(i,k)];let d=p[j].xyz-q;let t=max(0.,1.-dot(d,d)/(CELL*CELL));mean+=t*t*d;weight+=t*t;num+=select(0.,1.,t>0.);}
+ let d=mean/(weight+1.);let normal=-normalize(d+vec3f(0.,-.000001,0.));let surface=smoothstep(.005,.032,length(d));let crowd=smoothstep(1.,13.,num);
+ visual[i]=vec4f(q+d*.95,select(1.,-1.,num>33. && length(d)<.006)*mix(.050,.135,crowd));axes[i]=vec4f(normal,mix(.05,mix(.107,.067,surface),crowd));`),[0,1,9,10,15,16]);
+ // 仅在全池动能持续低于离散噪声、且无腾空粒子时转入静水平衡休眠。
+ await make('清零动能统计','@compute @workgroup_size(1) fn main(){atomicStore(&restState[0],0u);atomicStore(&restState[1],0u);}',[17]);
+ await make('分组动能统计',`var<workgroup> energy:atomic<u32>;var<workgroup> busy:atomic<u32>;
+ @compute @workgroup_size(128) fn main(@builtin(global_invocation_id) id:vec3u,@builtin(local_invocation_index) lane:u32){
+ if(lane==0u){atomicStore(&energy,0u);atomicStore(&busy,0u);}workgroupBarrier();
+ if(id.x<min(u32(u.count),u32(u.held))){let v=vel[id.x].xyz;let vv=dot(v,v);atomicAdd(&energy,u32(min(vv,32.)*512.));if(p[id.x].y>u.depth+.105 || vv>2.25){atomicStore(&busy,1u);}}
+ workgroupBarrier();if(lane==0u){atomicAdd(&restState[0],atomicLoad(&energy));atomicOr(&restState[1],atomicLoad(&busy));}}`,[0,1,2,17]);
+ await make('持续静稳窗口','@compute @workgroup_size(1) fn main(){let quiet=atomicLoad(&restState[1])==0u && f32(atomicLoad(&restState[0]))<min(u.count,u.held)*512.*.073;atomicStore(&restState[2],select(0u,min(90u,1u+atomicLoad(&restState[2])),quiet));}',[0,17]);
+ await make('静水平衡休眠',normal('if(atomicLoad(&restState[2])>=90u && i<u32(u.held)){vel[i]=vec4f(0.);}'),[0,2,17]);
+ let activePass;function run(i,count,side=0){const s=stages[i];activePass.setPipeline(s.pipe);activePass.setBindGroup(0,s.groups[side]);activePass.dispatchWorkgroups(count)}
+ return (pass)=>{activePass=pass;const n=Math.ceil(S.n/128),grid=Math.ceil(cells/128);
+  
+  for(let sub=0;sub<substeps;sub++){run(0,n);run(1,grid);run(2,n);run(3,blocks);run(4,1);run(5,grid);run(6,n);run(7,n);
+   for(let j=0;j<iterations;j++){run(8,n,j%2);run(9,n,j%2)}run(10,n,iterations%2);run(11,n,iterations%2)}run(12,n);run(13,1);run(14,n);run(15,1);run(16,n)
+ };
+}
+const optics=`
+struct Camera {eye:vec4f,right:vec4f,up:vec4f,forward:vec4f,frame:vec4f,aim:vec4f,light:vec4f,extra:vec4f}
+@group(0) @binding(0) var<uniform> c:Camera;
+fn ray(uv:vec2f)->vec3f{return c.forward.xyz+(uv.x*2.-1.)*c.right.xyz*c.right.w+(1.-uv.y*2.)*c.up.xyz*c.up.w;}
+struct Screen {@builtin(position) pos:vec4f,@location(0) uv:vec2f}
+@vertex fn screen(@builtin(vertex_index) i:u32)->Screen {let p=vec2f(f32((i<<1u)&2u),f32(i&2u));var o:Screen;o.pos=vec4f(p*2.-1.,0.,1.);o.uv=vec2f(p.x,1.-p.y);return o;}
+`;
+const spheres=`
+@group(0) @binding(1) var<storage,read> centers:array<vec4f>;
+@group(0) @binding(2) var<storage,read> axes:array<vec4f>;
+struct Sprite {@builtin(position) clip:vec4f,@location(0) @interpolate(flat) center:vec4f,@location(1) @interpolate(flat) axis:vec4f}
+fn splat(vi:u32,i:u32,onlySurface:bool)->Sprite{
+ let xy=array<vec2f,6>(vec2f(-1,-1),vec2f(1,-1),vec2f(-1,1),vec2f(-1,1),vec2f(1,-1),vec2f(1,1))[vi];
+ var s=centers[i];let buried=s.w<0.;s.w=abs(s.w);let q=s.xyz-c.eye.xyz;let z=dot(q,c.forward.xyz);let r=s.w*1.13;
+ var o:Sprite;o.clip=vec4f((dot(q,c.right.xyz)+xy.x*r)/c.right.w,(dot(q,c.up.xyz)+xy.y*r)/c.up.w,z-.05,z);
+ o.center=s;o.axis=axes[i];if(onlySurface && buried){o.clip=vec4f(-3,-3,1,1);}return o;
+}
+@vertex fn particle(@builtin(vertex_index) vi:u32,@builtin(instance_index) i:u32)->Sprite{return splat(vi,i,true);}
+@vertex fn volume(@builtin(vertex_index) vi:u32,@builtin(instance_index) i:u32)->Sprite{return splat(vi,i,false);}
+// 从离颗粒最近的射线参数处解椭球二次方程，避免远距离相减损失精度。
+fn chord(o:Sprite,size:vec2f)->vec2f{let d=ray(o.clip.xy/size);let delta=o.center.xyz-c.eye.xyz;
+ let t=dot(delta,d)/dot(d,d);let w=d*t-delta;let axis=o.axis.xyz;
+ let ratio=o.center.w*o.center.w/(o.axis.w*o.axis.w)-1.;let ad=dot(axis,d);let aw=dot(axis,w);let qa=dot(d,d)+ratio*ad*ad;
+ let qb=dot(w,d)+ratio*aw*ad;let qc=dot(w,w)+ratio*aw*aw-o.center.w*o.center.w;
+ let disc=qb*qb-qa*qc;if(disc<=0.){discard;}let halfLen=sqrt(disc)/qa;return vec2f(t-qb/qa-halfLen,2.*halfLen*length(d));}
+struct Front {@builtin(frag_depth) closest:f32,@location(0) z:f32}
+@fragment fn front(o:Sprite)->Front{let f=chord(o,c.frame.xy);return Front(1.-.05/f.x,f.x);}
+@fragment fn thickness(o:Sprite)->@location(0) f32{return chord(o,c.light.xy).y;}
+`;
+const filtering=`
+@group(0) @binding(1) var depthTex:texture_2d<f32>;
+fn fetch(p:vec2i)->f32{return textureLoad(depthTex,clamp(p,vec2i(0),vec2i(textureDimensions(depthTex))-1),0).x;}
+@fragment fn bilateral(o:Screen)->@location(0) f32{
+ let p=vec2i(o.pos.xy);let center=fetch(p);if(center<=0.){return 0.;}
+ var sum=0.;var weights=0.;
+ // 连续像素横纵分离滤波；相邻采样相差半径以上时减权，空像素永不扩张。
+ let radius=clamp(c.frame.y*c.forward.w/(2.*c.up.w*center)*.70,2.,12.);
+ for(var i=-12;i<=12;i++){let dist=f32(i);let z=fetch(p+FILTER_AXIS*i);let dz=(z-center)/c.forward.w;
+ if(z>0. && abs(dz)<2.4){let w=exp(-2.2*dist*dist/(radius*radius)-dz*dz*.20);sum+=w*z;weights+=w;}}
+ return sum/max(weights,.0001);}
+`;
+const reconstruct=`
+@group(0) @binding(1) var depthTex:texture_2d<f32>;
+fn at(p:vec2i)->f32{return textureLoad(depthTex,clamp(p,vec2i(0),vec2i(textureDimensions(depthTex))-1),0).x;}
+fn neighbor(p:vec2i,offset:vec2i,z:f32)->vec3f{let z1=at(p+offset);let z0=at(p-offset);
+ let uv=(vec2f(p)+.5)/c.frame.xy;let duv=vec2f(offset)/c.frame.xy;
+ let a=ray(uv+duv)*max(z1,.001);let b=ray(uv-duv)*max(z0,.001);let center=ray(uv)*z;
+ let prev=z0>0.;let next=z1>0.;if(next && prev){let dz=abs(z1+z0-2.*z);if(dz<.065+.24*abs(z1-z0)){return a-b;}if(abs(z1-z)<abs(z0-z)){return a-center;}return center-b;}if(next){return a-center;}if(prev){return center-b;}return (ray(uv+duv)-ray(uv-duv))*z;}
+fn surfaceNormal(p:vec2i,z:f32)->vec3f{let n=-cross(neighbor(p,vec2i(2,0),z),neighbor(p,vec2i(0,2),z));
+ return normalize(n+vec3f(0.,.000000001,0.));}
+`;
+const studioLight=`
+const keyLight=vec3f(-.52,.76,-.39);const rimLight=vec3f(.68,.48,-.55);
+fn fresnel(v:f32,f:f32)->f32{return f+(1.-f)*pow(clamp(1.-v,0.,1.),5.);}
+fn smith(nd:f32,a2:f32)->f32{return 2.*nd/(nd+sqrt(a2+(1.-a2)*nd*nd)+.0001);}
+// 各向同性 GGX、Smith 遮蔽与 Schlick Fresnel；条形柔光沿长轴取样。
+fn ggx(n:vec3f,v:vec3f,l:vec3f,rough:f32,f0:f32)->f32{
+ let h=normalize(l+v);let nh=max(dot(n,h),0.);let nv=max(.005,dot(n,v));let nl=max(.001,dot(n,l));
+ let a2=rough*rough*rough*rough;let s=nh*nh*(a2-1.)+1.;return a2/(3.14159*s*s)*smith(nv,a2)*smith(nl,a2)*fresnel(dot(v,h),f0)/max(.012,4.*nv);}
+fn strip(n:vec3f,v:vec3f,l:vec3f,rough:f32)->f32{
+ let t=normalize(cross(l,vec3f(0,1,0)));return .25*(ggx(n,v,normalize(l-.45*t),rough,.033)+ggx(n,v,normalize(l-.15*t),rough,.033)+ggx(n,v,normalize(l+.15*t),rough,.033)+ggx(n,v,normalize(l+.45*t),rough,.033));}
+`;
+const sceneShader=studioLight+`
+@group(0) @binding(2) var optical:texture_2d<f32>;
+struct FluidOut {@builtin(frag_depth) depth:f32,@location(0) rgb:vec4f}
+@fragment fn scene(o:Screen)->FluidOut{
+ let px=vec2i(o.uv*c.frame.xy);let z=at(px);if(z<=0.){discard;}let d=ray(o.uv);let v=-normalize(d);let geom=surfaceNormal(px,z);let n=faceForward(geom,-v,geom);let world=c.eye.xyz+d*z;
+ let thickness=textureLoad(optical,clamp(vec2i(o.uv*vec2f(textureDimensions(optical))),vec2i(0),vec2i(textureDimensions(optical))-1),0).r;
+ let thin=exp(-3.0*thickness);let nl=max(0.,dot(n,keyLight));let back=max(0.,dot(n,rimLight));let facing=clamp(dot(n,v),0.,1.);
+ let fill=.30+.10*max(n.y,0.)+.22*max(0.,dot(n,normalize(vec3f(-.76,.27,.59))));let diffuse=fill+.45*nl+.14*back;
+ let edge=pow(1.-facing,2.7);var rgb=vec3f(.98,.935,.853)*diffuse;
+ let refl=reflect(-v,n);let boxA=exp(-pow(abs(refl.y-.49)*10.,2.)-pow(abs(refl.x+.36)*1.75,4.))*smoothstep(-.2,.5,-refl.z);let boxB=exp(-pow(abs(refl.x-.64)*15.,2.)-pow(abs(refl.y-.52)*2.4,4.));rgb+=fresnel(facing,.037)*(boxA*vec3f(3.3,3.05,2.7)+boxB*vec3f(2.1,2.5,2.9));
+ rgb+=vec3f(1.,.89,.70)*strip(n,v,keyLight,.23)*1.1+vec3f(.69,.85,1.)*strip(n,v,rimLight,.21)*.95;
+ rgb+=thin*(.17+.55*edge)*vec3f(1.,.87,.63)+edge*vec3f(.05,.072,.090);
+ // 深凹内侧按视空间遮蔽估算间接光，窄边保留直接背光。
+ var occ=0.;for(var i=0u;i<4u;i++){let offsets=array<vec2i,4>(vec2i(-6,0),vec2i(6,0),vec2i(0,6),vec2i(0,-6));let z1=at(px+offsets[i]);if(z1>0. && z1<z){occ+=smoothstep(.12,.63,z-z1)*(1.-smoothstep(.95,1.8,z-z1));}}
+ rgb*=1.-.05*occ;
+ // 屏幕空间近场阴影。沿主光方向测试实际重建的前表面，避免冠根悬浮。
+ var shadow=0.;for(var k=1;k<=6;k++){let t=.12*f32(k);let probe=d*z+keyLight*t;let vz=dot(probe,c.forward.xyz);
+ let uv=vec2f(.5+.5*dot(probe,c.right.xyz)/(c.right.w*vz),.5-.5*dot(probe,c.up.xyz)/(c.up.w*vz));let front=at(vec2i(uv*c.frame.xy));let gap=vz-front;
+ if(front>0.){let hit=smoothstep(.03,.17,gap)*(1.-smoothstep(.19,.65,gap));shadow+=hit*(1.-t*.65);}}
+ rgb*=1.-shadow*.031;
+ if(c.frame.w>.5 && abs(world.y-c.eye.w)<.2){let r=abs(length(world.xz-c.aim.xz)-.35);rgb=mix(rgb,vec3f(.23,.42,.45),.52*(1.-smoothstep(.008,.025,r)));}
+ if(c.extra.x>.5){rgb=vec3f(.12+.65*max(0.,dot(n,keyLight))+.16*back+.1*edge);}return FluidOut(1.-.05/z,vec4f(rgb,1.));}
+`;
+const setShader=studioLight+`
+@fragment fn backdrop(o:Screen)->@location(0) vec4f{let uv=o.uv;let glow=exp(-4.*dot((uv-vec2f(.60,.40))*vec2f(.9,1.4),(uv-vec2f(.60,.40))*vec2f(.9,1.4)));
+ return vec4f(vec3f(.038,.043,.051)+glow*vec3f(.034,.037,.037),1.);}
+struct Dish {@builtin(position) clip:vec4f,@location(0) world:vec3f,@location(1) normal:vec3f}
+// 车削截面：内壁碰撞半径 5D、底面 y=0。唇口圆角只在碰撞域之外。
+@vertex fn pottery(@builtin(vertex_index) vi:u32)->Dish{
+ let contour=array<vec2f,12>(vec2f(.001,-.24),vec2f(4.76,-.24),vec2f(4.87,-.21),vec2f(4.92,-.12),vec2f(5.16,.92),vec2f(5.16,1.035),vec2f(5.145,1.065),vec2f(5.095,1.085),vec2f(5.035,1.08),vec2f(5.,1.045),vec2f(5.,0.),vec2f(.001,0.));
+ let q=vi/6u;let row=q%11u;let k=vi%6u;let side=array<u32,6>(0,0,1,0,1,1)[k];let seg=array<u32,6>(0,1,1,0,1,0)[k]+q/11u;let j=row+side;let cs=contour[j];let a=f32(seg)*6.2831853/192.;
+ let w=vec3f(cs.x*cos(a),cs.y,cs.x*sin(a));let tangent=normalize(contour[row+1u]-contour[row]);var normal=normalize(vec3f(tangent.y*cos(a),-tangent.x,tangent.y*sin(a)));
+ if(j>=5u && j<=8u){normal=normalize(vec3f((cs.x-5.083)*cos(a),cs.y-1.013,(cs.x-5.083)*sin(a)));}
+ let d=w-c.eye.xyz;let z=dot(d,c.forward.xyz);return Dish(vec4f(dot(d,c.right.xyz)/c.right.w,dot(d,c.up.xyz)/c.up.w,z-.05,z),w,normal);}
+@fragment fn glaze(o:Dish)->@location(0) vec4f{let n=normalize(o.normal);let v=normalize(c.eye.xyz-o.world);let f=pow(1.-abs(dot(n,v)),3.);
+ let g=strip(n,v,keyLight,.27)*.42+strip(n,v,rimLight,.22)*.85;
+ return vec4f(vec3f(.040,.046,.054)+vec3f(.025,.030,.037)*max(n.y,0.)+f*vec3f(.055,.062,.073)+min(.65,g)*vec3f(.85,.95,1.),1.);}
+`;
+const postShader=`
+@group(0) @binding(1) var hdr:texture_2d<f32>;
+// 根据 Khronos PBR Neutral 曲线改写为 WGSL，许可见文末。
+fn neutral(input:vec3f)->vec3f{var col=max(input,vec3f(0));let x=min(col.r,min(col.g,col.b));let offset=select(.04,x-6.25*x*x,x<.08);col-=offset;
+ let peak=max(col.r,max(col.g,col.b));if(peak<.76){return col;}let d=.24;let top=1.-d*d/(peak+d-.76);col*=top/peak;return mix(col,vec3f(top),1.-1./(.15*(peak-top)+1.));}
+@fragment fn present(o:Screen)->@location(0) vec4f{
+ let uv=o.uv;let rgb=textureLoad(hdr,vec2i(o.pos.xy),0).rgb;
+ let vignette=1.-.12*min(1.,dot(uv-.5,uv-.5)*3.);let lin=neutral(rgb*.96*vignette);
+ let srgb=select(12.92*lin,1.055*pow(lin,vec3f(1./2.4))-.055,lin>vec3f(.0031308));
+ let noise=fract(52.9829189*fract(dot(o.pos.xy,vec2f(.06711056,.00583715))))-.5;return vec4f(srgb+noise/255.,1.);}
+`;
+async function makeRenderer(){
+ const gpu=GPUTextureUsage,fill=await moduleFor('粒子椭球',optics+spheres),smooth=await moduleFor('保边深度',optics+filtering.replace('FILTER_AXIS','vec2i(1,0)'));
+ const smoothY=await moduleFor('纵向滤波',optics+filtering.replace('FILTER_AXIS','vec2i(0,1)'));
+ const shade=await moduleFor('奶液表面',optics+reconstruct+sceneShader),pot=await moduleFor('黑釉浅碟',optics+setShader),out=await moduleFor('PBR Neutral',optics+postShader);
+ async function pipe(label,shader,vs,fs,format,opts={},blend){
+  return dev.createRenderPipelineAsync({label,layout:'auto',vertex:{module:shader,entryPoint:vs},fragment:{module:shader,entryPoint:fs,targets:[{format,blend}]},primitive:{topology:'triangle-list'},...opts})
+ }
+ const ds={format:'depth24plus',depthWriteEnabled:true,depthCompare:'less'},ms={count:4};
+ const front=await pipe('视空间前表面',fill,'particle','front','r32float',{depthStencil:ds});
+ const sum={srcFactor:'one',dstFactor:'one',operation:'add'};
+ const thick=await pipe('累积光路厚度',fill,'volume','thickness','r16float',{}, {color:sum,alpha:sum});
+ const filter=await pipe('保边平滑',smooth,'screen','bilateral','r32float');
+ const filterY=await pipe('纵向保边',smoothY,'screen','bilateral','r32float');
+ const scene=await pipe('奶液 HDR',shade,'screen','scene','rgba16float',{multisample:ms,depthStencil:ds});
+ const background=await pipe('摄影棚背景',pot,'screen','backdrop','rgba16float',{multisample:ms,depthStencil:{...ds,depthWriteEnabled:false,depthCompare:'always'}});
+ const dish=await pipe('黑釉反射',pot,'pottery','glaze','rgba16float',{multisample:ms,depthStencil:ds});
+ const present=await pipe('胶片输出',out,'screen','present',fmt);
+ function group(p,resources){return dev.createBindGroup({layout:p.getBindGroupLayout(0),entries:resources.map((resource,binding)=>resource?{binding,resource}:null).filter(Boolean)})}
+ const cu={buffer:buf.camera},parts=[cu,{buffer:buf.visual},{buffer:buf.axes}],particleFront=group(front,parts),particleThick=group(thick,parts),pottery=group(dish,[cu]);
+ let width=0,height=0,targets=[],passes=[],layers,lightBind,outBind;const cssSize=()=>canvas.getBoundingClientRect();
+ function attachment(view){return {colorAttachments:[{view,loadOp:'clear',clearValue:{r:0,g:0,b:0,a:0},storeOp:'store'}]}}
+ const screenPass=attachment(undefined);
+ function resize(){
+  const rect=cssSize(),dpr=Math.min(1.5,devicePixelRatio);canvas.width=Math.max(2,Math.round(rect.width*dpr));canvas.height=Math.max(2,Math.round(rect.height*dpr));
+  width=Math.max(2,Math.round(canvas.width*S.scale));height=Math.max(2,Math.round(canvas.height*S.scale));
+  for(const t of targets)t.destroy();targets=[];
+  function tex(format,w=width,h=height,sampleCount=1){const t=dev.createTexture({size:[w,h],sampleCount,format,usage:gpu.RENDER_ATTACHMENT|(sampleCount===1?gpu.TEXTURE_BINDING:0)});targets.push(t);return t.createView()}
+  const raw=tex('r32float'),za=tex('r32float'),zb=tex('r32float'),optical=tex('r16float',Math.ceil(width/3),Math.ceil(height/3)),depth=tex('depth24plus');
+  const first=attachment(raw);first.depthStencilAttachment={view:depth,depthClearValue:1,depthLoadOp:'clear',depthStoreOp:'discard'};
+  passes=[[first,front,particleFront],[attachment(optical),thick,particleThick],[attachment(za),filter,group(filter,[cu,raw])],[attachment(zb),filterY,group(filterY,[cu,za])]];
+  if(S.scale>=.68)passes.push([attachment(za),filter,group(filter,[cu,zb])],[attachment(zb),filterY,group(filterY,[cu,za])]);
+  const w=canvas.width,h=canvas.height,resolved=tex('rgba16float',w,h);layers=attachment(tex('rgba16float',w,h,4));layers.colorAttachments[0].resolveTarget=resolved;layers.colorAttachments[0].storeOp='discard';
+  layers.depthStencilAttachment={view:tex('depth24plus',w,h,4),depthClearValue:1,depthLoadOp:'clear',depthStoreOp:'discard'};
+  lightBind=group(scene,[cu,zb,optical]);outBind=group(present,[null,resolved]);
+ }
+ function updateCamera(){
+  let aspect=width/height,cy=Math.cos(S.elev),sy=Math.sin(S.elev),sn=Math.sin(S.angle),cs=Math.cos(S.angle);
+  let halfH=Math.max(.296,.385/aspect),halfW=aspect*halfH;
+  const fall=Math.max(0,S.height-gravity*(S.age/60)**2*.5);
+  const lift=grey?0:lockedLift!==null?lockedLift:reduced.matches?Math.max(0,S.height-.95):S.drops?Math.max(0,(S.held>=0?S.height:fall)-.95):0;
+  const wide=S.dist+lift*1.32,ty=S.depth+.73+lift*.65;
+  camera[0]=sn*cy*wide;camera[1]=ty+sy*wide;camera[2]=cs*cy*wide;camera[3]=S.depth;
+  camera[4]=cs;camera[5]=0;camera[6]=-sn;camera[7]=halfW;
+  camera[8]=-sn*sy;camera[9]=cy;camera[10]=-cs*sy;camera[11]=halfH;
+  camera[12]=-sn*cy;camera[13]=-sy;camera[14]=-cs*cy;camera[15]=spacing;
+  camera[16]=width;camera[17]=height;camera[18]=S.tick/60;camera[19]=S.held>=0?1:0;
+  camera[28]=grey?1:0;camera[24]=Math.ceil(width/3);camera[25]=Math.ceil(height/3);
+  camera[20]=S.x;camera[21]=S.depth;camera[22]=S.z;camera[23]=S.height;dev.queue.writeBuffer(buf.camera,0,camera);
+ }
+ function draw(enc){updateCamera();screenPass.colorAttachments[0].view=ctx.getCurrentTexture().createView();
+  for(let i=0;i<passes.length;i++){const [desc,pipeline,bind]=passes[i],p=enc.beginRenderPass(desc);p.setPipeline(pipeline);p.setBindGroup(0,bind);p.draw(i<2?6:3,i<2?S.n:1);p.end()}
+  const p=enc.beginRenderPass(layers);p.setPipeline(background);p.draw(3);p.setPipeline(dish);p.setBindGroup(0,pottery);p.draw(192*11*6);p.setPipeline(scene);p.setBindGroup(0,lightBind);p.draw(3);p.end();
+  const pp=enc.beginRenderPass(screenPass);pp.setPipeline(present);pp.setBindGroup(0,outBind);pp.draw(3);pp.end();
+ }
+ resize();return {draw,resize};
+}
+function fixed(enc){const pass=enc.beginComputePass();sim(pass);pass.end();S.tick++;if(S.held<0)S.age++}
+async function step(count){for(let i=0;i<count;i++){const e=dev.createCommandEncoder();fixed(e);dev.queue.submit([e.finish()]);if(i%4===3)await dev.queue.onSubmittedWorkDone()}await dev.queue.onSubmittedWorkDone();await paint()}
+async function paint(){if(dirty){render.resize();dirty=false}refresh();const e=dev.createCommandEncoder();render.draw(e);dev.queue.submit([e.finish()]);await dev.queue.onSubmittedWorkDone()}
+async function inspect(){
+ const n=S.n,size=n*16,e=dev.createCommandEncoder();e.copyBufferToBuffer(buf.p,0,buf.read,0,size);e.copyBufferToBuffer(buf.v,0,buf.read,size,size);
+ e.copyBufferToBuffer(buf.diag,0,buf.read,2*size,n*4);e.copyBufferToBuffer(buf.degree,0,buf.read,2*size+n*4,n*4);dev.queue.submit([e.finish()]);
+ await buf.read.mapAsync(GPUMapMode.READ);const data=buf.read.getMappedRange(),p=new Float32Array(data,0,n*4),v=new Float32Array(data,size,n*4),rho=new Float32Array(data,2*size,n),nn=new Uint32Array(data,2*size+n*4,n);
+ let invalid=0,awake=0,penetration=0,marginError=0,peak=-1,center=-1,beads=0,maxSpeed=0,maxNeighbors=0,densitySum=0,samples=0,drift=0,fast=0,dropY=0;
+ const radial=new Array(20).fill(0);
+ for(let i=0;i<n;i++){const k=i*4,x=p[k],y=p[k+1],z=p[k+2],r=Math.hypot(x,z),speed=Math.hypot(v[k],v[k+1],v[k+2]);
+  if(!Number.isFinite(x+y+z+speed+rho[i]))invalid++;if(v[k+3]>0)awake++;
+  penetration=Math.max(penetration,-y,r-5);marginError=Math.max(marginError,.048-y,r-4.952);peak=Math.max(y,peak);maxSpeed=Math.max(speed,maxSpeed);if(nn[i]!==4294967295)maxNeighbors=Math.max(maxNeighbors,nn[i]);if(r<.25)center=Math.max(center,y);
+  if(r<4)radial[Math.floor(r*5)]=Math.max(radial[Math.floor(r*5)],y);
+  if(y>S.depth+.12&&nn[i]<6)beads++;
+  if(i%37===0 && r<4.7 && y>.17 && y<S.depth-.17){densitySum+=Math.abs(rho[i]-1);samples++;}
+  if(i<S.pool){drift+=speed*speed;if(speed>.15)fast++}else dropY+=y;
+ }
+ // 显式离线诊断：以两颗球面相交的距离验连通，记录与主液池断开的液团。
+ const link=spacing*2.04,bins=new Map(),roots=new Int32Array(n),sizes=new Int32Array(n);let separated=0,isolatedParticles=0;
+ const root=i=>{while(roots[i]!==i){roots[i]=roots[roots[i]];i=roots[i]}return i};
+ for(let i=0;i<n;i++){
+  roots[i]=i;sizes[i]=1;const k=i*4,ix=Math.floor(p[k]/link),iy=Math.floor(p[k+1]/link),iz=Math.floor(p[k+2]/link);
+  const key=(x,y,z)=>x+128*(z+128*y);
+  for(let y=-1;y<=1;y++)for(let z=-1;z<=1;z++)for(let x=-1;x<=1;x++){
+   const list=bins.get(key(ix+x,iy+y,iz+z));if(!list)continue;
+   for(const j of list){const t=j*4;if((p[k]-p[t])**2+(p[k+1]-p[t+1])**2+(p[k+2]-p[t+2])**2<link*link){let a=root(i),b=root(j);if(a!==b){if(sizes[a]<sizes[b])[a,b]=[b,a];roots[b]=a;sizes[a]+=sizes[b]}}}
+  }
+  const b=key(ix,iy,iz),list=bins.get(b);if(list)list.push(i);else bins.set(b,[i]);
+ }
+ // 休眠粒子的乘子会被跳过；误差另以快照中的真实邻居及核积分计算。
+ densitySum=0;samples=0;const mass=S.depth/Math.round(S.depth/spacing)/spacing;
+ for(let i=0;i<n;i+=37){const k=i*4,x=p[k],y=p[k+1],z=p[k+2];if(y<=support||y>=S.depth-support||Math.hypot(x,z)>=4.7)continue;
+ const ix=Math.floor(x/link),iy=Math.floor(y/link),iz=Math.floor(z/link);let sum=0;
+ for(let dy=-1;dy<=1;dy++)for(let dz=-1;dz<=1;dz++)for(let dx=-1;dx<=1;dx++){
+ const list=bins.get(ix+dx+128*(iz+dz+128*(iy+dy)));if(!list)continue;for(const j of list){const t=j*4;const q=1-((x-p[t])**2+(y-p[t+1])**2+(z-p[t+2])**2)/(support*support);if(q>0)sum+=q*q*q}}
+ densitySum+=Math.abs(kernelUnit*mass*sum-1);samples++;}
+ const main=root(0);for(let i=0;i<n;i++)if(roots[i]===i&&i!==main){separated++;isolatedParticles+=sizes[i]}
+ const result={awake,marginError,separated,isolatedParticles,tick:S.tick,n,pool:S.pool,peak,center,radial,beads,invalid,penetration,maxNeighbors,maxSpeed,poolRms:Math.sqrt(drift/S.pool),fast,densityMAE:densitySum/Math.max(1,samples),samples,dropY:dropY/(n-S.pool||1)};
+ buf.read.unmap();return result;
+}
+const $=id=>document.getElementById(id);
+const pointers=new Map();let gesture='',gripX=0,gripY=0,startX=0,startZ=0,startHeight=0,gripScale=0;
+let touchDist=0,touchX=0,touchY=0,ignoreTap=false,restoreOnExit=false,autoReleaseAt=0;
+let clean=false,exitTimer=0,previousStats=0,prevFrames=0,slowWindows=0,dirty=false;
+let lockedLift=null;
+function selectedSpeed(){return $('speed').value==='auto'?1:Number($('speed').value)}
+function playback(){return S.auto && S.age>=contactTick-3 && S.age<contactTick+66?.125:S.speed}
+function refresh(){
+ $('rate').textContent=S.paused?'Paused':S.held>=0?'Held':({'1':'1×','.5':'1/2×','0.5':'1/2×','0.25':'1/4×','0.125':'1/8×'}[playback()]||'');$('height').textContent=S.height.toFixed(2)+' D';$('count').textContent=S.n.toLocaleString('en-US');$('scale').textContent=Math.round(S.scale*100)+'%';$('depthOut').textContent=S.depth.toFixed(2)+' D';$('depth').value=S.depth;
+ $('pause').textContent=S.paused?'Resume':'Pause';$('lift').setAttribute('aria-pressed',String(S.held>=0));$('clock').textContent=(S.tick/60).toFixed(3)+' s';$('fps').textContent=S.fps?S.fps.toFixed(0):'—';
+}
+function running(){autoReleaseAt=0;S.paused=false;acc=0;last=performance.now()}
+function startDrop(){if(S.held<0&&!addHeld())return;running();S.speed=selectedSpeed();if(release($('speed').value==='auto'))notice('');refresh()}
+function lift(){autoReleaseAt=0;if(!addHeld())return;notice('Drag to place, then release.');refresh()}
+function replay(){const {height,depth,x,z}=trial;resetPool(depth);Object.assign(S,{height,x,z});addHeld();startDrop()}
+function defaults(){
+ lockedLift=null;S.x=0;S.z=0;S.height=defaultHeight;S.angle=0;S.elev=Math.PI/9;S.dist=6.6;S.speed=1;S.scale=.75;slowWindows=0;
+ $('speed').value='auto';resetPool();addHeld();trial={height:defaultHeight,depth:.65,x:0,z:0};running();notice('');
+ if(!reduced.matches)autoReleaseAt=performance.now()+180;refresh();dirty=true;
+}
+function togglePause(){S.paused=!S.paused;acc=0;autoReleaseAt=0;last=performance.now();refresh()}
+function fold(collapsed){$('panel').classList.toggle('collapsed',collapsed);$('fold').setAttribute('aria-expanded',String(!collapsed));$('fold').textContent=collapsed?'Show controls':'Hide controls';dirty=true}
+function leaveClean(){clean=false;document.body.classList.remove('clean','showExit');dirty=true;if(document.fullscreenElement){restoreOnExit=false;document.exitFullscreen().catch(()=>{})}}
+function toggleClean(){if(clean){leaveClean();return}clean=true;document.body.classList.add('clean');dirty=true;
+ if(!document.fullscreenElement && document.documentElement.requestFullscreen){document.documentElement.requestFullscreen().then(()=>{restoreOnExit=true}).catch(()=>{})}}
+function showExit(){if(clean){document.body.classList.add('showExit');clearTimeout(exitTimer);exitTimer=setTimeout(()=>document.body.classList.remove('showExit'),2200)}}
+function projectScreen(x,y,z){
+ const rect=canvas.getBoundingClientRect(),dx=x-camera[0],dy=y-camera[1],dz=z-camera[2];const d=dx*camera[12]+dy*camera[13]+dz*camera[14];
+ return {x:rect.left+rect.width*(.5+.5*(dx*camera[4]+dy*camera[5]+dz*camera[6])/(d*camera[7])),y:rect.top+rect.height*(.5-.5*(dx*camera[8]+dy*camera[9]+dz*camera[10])/(d*camera[11])),d};
+}
+function aimAt(px,py){
+ const r=canvas.getBoundingClientRect(),x=((px-r.left)*2/r.width-1)*camera[7],y=(1-(py-r.top)*2/r.height)*camera[11];
+ const dx=camera[12]+x*camera[4]+y*camera[8],dy=camera[13]+x*camera[5]+y*camera[9],dz=camera[14]+x*camera[6]+y*camera[10];
+ const t=(S.depth-camera[1])/dy;if(t<=0)return;const xx=camera[0]+t*dx,zz=camera[2]+t*dz;if(Math.hypot(xx,zz)>4.4)return;
+ S.x=xx;S.z=zz;writeDrop();notice('Landing point set.');refresh()
+}
+function pair(){const [a,b]=pointers.values();return {x:(a.x+b.x)*.5,y:(a.y+b.y)*.5,d:Math.max(1,Math.hypot(a.x-b.x,a.y-b.y))}}
+function beginPointer(e){
+ if(!ready||S.lost)return;canvas.setPointerCapture(e.pointerId);pointers.set(e.pointerId,{x:e.clientX,y:e.clientY});ignoreTap=false;
+ if(pointers.size>=2){const p=pair();gesture='pair';touchX=p.x;touchY=p.y;touchDist=p.d;lockedLift=null;ignoreTap=true;autoReleaseAt=0;return}
+ gripX=e.clientX;gripY=e.clientY;startX=S.x;startZ=S.z;const t=S.age/60;
+ const current=S.held>=0?S.height:Math.max(.0,S.height-.5*gravity*t*t);
+ const projected=projectScreen(S.x,S.depth+current+.5,S.z),rect=canvas.getBoundingClientRect();
+ const radius=Math.max(18,rect.height*.34/(projected.d*camera[11]));
+ if(e.button===2 || e.button===1){gesture='orbit';return}
+ if((S.held>=0||current>.03)&&Math.hypot(e.clientX-projected.x,e.clientY-projected.y)<radius){
+  autoReleaseAt=0;lockedLift=Math.max(0,current-.95);gesture='drop';if(S.held<0){S.held=S.n-dropOffsets.length/4;S.height=Math.max(.15,current);writeDrop();sync()}
+  startHeight=S.height;gripScale=2*projected.d*camera[11]/rect.height;notice('Release to drop.');refresh();
+ }else{gesture=S.held>=0?'aim':'orbit';if(clean)showExit()}
+}
+function movePointer(e){
+ const p=pointers.get(e.pointerId);if(!p)return;const dx=e.clientX-p.x,dy=e.clientY-p.y;p.x=e.clientX;p.y=e.clientY;
+ if(gesture==='pair' && pointers.size>=2){const t=pair();S.angle-=(t.x-touchX)*.007;S.elev=clamp(S.elev+(t.y-touchY)*.006,.13,1.2);S.dist=clamp(S.dist*touchDist/t.d,4.4,12);touchX=t.x;touchY=t.y;touchDist=t.d;return}
+ if(gesture==='drop'){
+  const offset=(p.x-gripX)*gripScale;const x=startX+camera[4]*offset,z=startZ+camera[6]*offset;const scale=Math.min(1,4.35/Math.max(.01,Math.hypot(x,z)));
+  S.x=x*scale;S.z=z*scale;S.height=clamp(startHeight+(gripY-p.y)*gripScale/Math.max(.4,Math.cos(S.elev)),.15,7.2);writeDrop();refresh();
+ }else if(gesture==='orbit'){S.angle-=dx*.007;S.elev=clamp(S.elev+dy*.006,.13,1.2)}
+}
+function endPointer(e){if(!pointers.has(e.pointerId))return;const g=gesture;pointers.delete(e.pointerId);lockedLift=null;
+ if(g==='drop'&&e.type!=='pointercancel')startDrop();
+ if(g==='aim'&&!ignoreTap&&Math.hypot(e.clientX-gripX,e.clientY-gripY)<10&&e.type!=='pointercancel')aimAt(e.clientX,e.clientY);
+ if(pointers.size)ignoreTap=true;gesture='';}
+function studio(){
+ $('drop').onclick=startDrop;$('lift').onclick=lift;$('pause').onclick=togglePause;$('reset').onclick=defaults;$('replay').onclick=replay;
+ $('clean').onclick=$('touchClean').onclick=toggleClean;$('escape').onclick=leaveClean;$('fold').onclick=()=>fold(!$('panel').classList.contains('collapsed'));
+ $('speed').onchange=()=>{S.speed=selectedSpeed();S.auto=$('speed').value==='auto';refresh()};
+ $('depth').oninput=()=>{$('depthOut').textContent=Number($('depth').value).toFixed(2)+' D'};
+ $('depth').onchange=()=>{autoReleaseAt=0;resetPool(Number($('depth').value));addHeld();trial={depth:S.depth,height:S.height,x:S.x,z:S.z};notice('Dish refilled.');refresh()};
+ canvas.oncontextmenu=e=>e.preventDefault();canvas.onpointerdown=beginPointer;canvas.onpointermove=movePointer;canvas.onpointerup=endPointer;canvas.onpointercancel=endPointer;
+ canvas.addEventListener('wheel',e=>{e.preventDefault();S.dist=clamp(S.dist*Math.exp(clamp(e.deltaY,-200,200)*.0015),4.4,12)},{passive:false});
+ document.addEventListener('keydown',e=>{if(e.repeat||e.altKey||e.ctrlKey||e.metaKey)return;
+  if(e.key==='Escape'){leaveClean();return}if(e.target.matches('input,select'))return;
+  if(e.code==='Space'){e.preventDefault();togglePause()}if(e.code==='KeyR')defaults();if(e.code==='KeyH')toggleClean()});
+ document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement&&restoreOnExit){restoreOnExit=false;leaveClean()}dirty=true});
+ reduced.addEventListener('change',()=>{if(reduced.matches)autoReleaseAt=0});
+ new ResizeObserver(()=>{dirty=true}).observe(canvas);
+ fold(innerWidth<=640);if(lab&&!new URLSearchParams(location.search).has('ui')){clean=true;document.body.classList.add('clean')}
+ render.resize();dirty=false;refresh();
+}
+function initTiming(){if(!dev.features.has('timestamp-query'))return;
+ const set=dev.createQuerySet({type:'timestamp',count:2}),resolve=buffer('帧时间戳',16,GPUBufferUsage.QUERY_RESOLVE|GPUBufferUsage.COPY_SRC),read=buffer('帧时间读回',16,GPUBufferUsage.COPY_DST|GPUBufferUsage.MAP_READ);
+ timing={set,resolve,read,start:{timestampWrites:{querySet:set,beginningOfPassWriteIndex:0}},end:{timestampWrites:{querySet:set,endOfPassWriteIndex:1}},busy:false,last:-1000,time:0};
+}
+function updateUI(now){if(now-previousStats>=650){
+ S.fps=(S.frames-prevFrames)*1000/Math.max(1,now-previousStats);prevFrames=S.frames;previousStats=now;
+ if(S.fps<48 && (S.gpuMs>16.7 || !timing))slowWindows++;else slowWindows=0;
+ if(slowWindows>=2&&S.scale>.50){S.scale=S.scale>.63?.625:.5;dirty=true;slowWindows=0}
+ refresh()}else if(S.frames%6===0)$('clock').textContent=(S.tick/60).toFixed(3)+' s';
+}
+function stampRead(){const t=timing;
+ t.read.mapAsync(GPUMapMode.READ).then(()=>{const a=new BigUint64Array(t.read.getMappedRange());S.gpuMs=Number(a[1]-a[0])/1e6;t.read.unmap();t.busy=false}).catch(()=>{t.busy=false});
+}
+const batch=[null];
+function frameDone(){pending--;S.frames++}
+let nextDraw=0;
+
+function frame(now){
+ if(S.lost)return;rafId=requestAnimationFrame(frame);S.raf++;if(lab)return;
+ const delta=clamp((now-last)/1000,0,.12);last=now;
+ if(autoReleaseAt && now>=autoReleaseAt && !S.paused){autoReleaseAt=0;release(true)}
+ if(!S.paused)acc=Math.min(.10,acc+delta*playback());if(pending||now+.5<nextDraw)return;
+ nextDraw=Math.max(now-1,nextDraw+1000/60);if(now-nextDraw>17)nextDraw=now;
+ if(dirty){render.resize();dirty=false}
+ if(clean&&!S.paused&&!reduced.matches&&gesture===''&&(S.held>=0||S.age>contactTick+67))S.angle+=delta*.055;
+ const enc=dev.createCommandEncoder(),measure=timing&&!timing.busy&&now-timing.last>=500;
+ if(measure){timing.busy=true;timing.last=now;enc.beginComputePass(timing.start).end()}
+ let ticks=0;while(!S.paused&&acc>=1/60&&ticks<2){fixed(enc);acc-=1/60;ticks++}
+ render.draw(enc);if(measure){enc.beginComputePass(timing.end).end();enc.resolveQuerySet(timing.set,0,2,timing.resolve,0);enc.copyBufferToBuffer(timing.resolve,0,timing.read,0,16)}
+ batch[0]=enc.finish();dev.queue.submit(batch);pending++;dev.queue.onSubmittedWorkDone().then(frameDone);if(measure)stampRead();updateUI(now);
+}
+async function boot(){
+ try{
+  if(!navigator.gpu)return stop('WebGPU is unavailable','Open this file in Chrome or Edge with hardware acceleration enabled.');
+  adapter=await navigator.gpu.requestAdapter({powerPreference:'high-performance'});if(!adapter)return stop('No WebGPU adapter','Enable hardware acceleration and reopen this experiment.');
+  try{dev=await adapter.requestDevice({requiredFeatures:adapter.features.has('timestamp-query')?['timestamp-query']:[]})}catch{return stop('Device initialization failed','Check the graphics driver and try again.')}
+  dev.lost.then(()=>stop('Graphics device lost','Reload the experiment to start a fresh pool.'));
+  dev.addEventListener('uncapturederror',e=>{console.error(e.error.message);stop('Graphics error',e.error.message)});
+  ctx=canvas.getContext('webgpu');fmt=navigator.gpu.getPreferredCanvasFormat();ctx.configure({device:dev,format:fmt,alphaMode:'opaque'});
+  initBuffers();sim=await makeSim();render=await makeRenderer();resetPool();addHeld();studio();await paint();ready=true;fatal.hidden=true;
+  if(!lab&&!reduced.matches)autoReleaseAt=performance.now()+180;previousStats=performance.now();initTiming();last=performance.now();rafId=requestAnimationFrame(frame);addEventListener('resize',()=>{dirty=true;if(lab)paint()});
+ }catch(e){console.error(e);stop('The experiment could not start',e.message)}
+}
+// 固定 tick 实验在场外调用，整段时间戳只异步读回一次。
+async function profileTicks(count){
+ if(!dev.features.has('timestamp-query'))return null;const n=clamp(Math.trunc(count),1,84),bytes=n*24;
+ const set=dev.createQuerySet({type:'timestamp',count:n*3}),result=buffer('相位剖析时间戳',bytes,GPUBufferUsage.QUERY_RESOLVE|GPUBufferUsage.COPY_SRC),read=buffer('相位剖析读回',bytes,GPUBufferUsage.COPY_DST|GPUBufferUsage.MAP_READ);
+ const start=S.tick;
+ for(let i=0;i<n;i++){const e=dev.createCommandEncoder(),stamp=k=>e.beginComputePass({timestampWrites:{querySet:set,beginningOfPassWriteIndex:3*i+k}}).end();
+ stamp(0);fixed(e);stamp(1);render.draw(e);stamp(2);dev.queue.submit([e.finish()]);if(i%4===3)await dev.queue.onSubmittedWorkDone()}
+ const e=dev.createCommandEncoder();e.resolveQuerySet(set,0,3*n,result,0);e.copyBufferToBuffer(result,0,read,0,bytes);dev.queue.submit([e.finish()]);await read.mapAsync(GPUMapMode.READ);
+ const times=new BigUint64Array(read.getMappedRange()),rows=[];for(let i=0;i<n;i++){const a=times[i*3],b=times[i*3+1],c=times[i*3+2];rows.push({tick:start+i+1,simMs:Number(b-a)/1e6,drawMs:Number(c-b)/1e6,totalMs:Number(c-a)/1e6})}
+ read.unmap();set.destroy();result.destroy();read.destroy();return rows}
+function wakePool(){dev.queue.writeBuffer(buf.restState,0,restZero);pack.fill(0,0,S.pool*4);for(let i=3;i<S.pool*4;i+=4)pack[i]=1;dev.queue.writeBuffer(buf.v,0,pack,0,S.pool*4)}
+if(lab||new URLSearchParams(location.search).has('meter'))window.milkLab={get ready(){return ready},S,step,paint,inspect,playback,profileTicks,wakePool,projectScreen,get camera(){return Array.from(camera)},get graph(){return {width:canvas.width,height:canvas.height,fluid:[camera[16],camera[17]],timing:!!timing}},resetPool,release,addHeld,writeDrop,adapter:()=>adapter.info,lose:()=>dev.destroy()};
+boot();
+</script><script type="text/plain" id="license-apache-2-0">
+Copyright 2024 The Khronos Group, Inc.
+PBR Neutral: adapted to WGSL for this study.
+                                 Apache License
+                           Version 2.0, January 2004
+                        http://www.apache.org/licenses/
+
+   TERMS AND CONDITIONS FOR USE, REPRODUCTION, AND DISTRIBUTION
+
+   1. Definitions.
+
+      "License" shall mean the terms and conditions for use, reproduction,
+      and distribution as defined by Sections 1 through 9 of this document.
+
+      "Licensor" shall mean the copyright owner or entity authorized by
+      the copyright owner that is granting the License.
+
+      "Legal Entity" shall mean the union of the acting entity and all
+      other entities that control, are controlled by, or are under common
+      control with that entity. For the purposes of this definition,
+      "control" means (i) the power, direct or indirect, to cause the
+      direction or management of such entity, whether by contract or
+      otherwise, or (ii) ownership of fifty percent (50%) or more of the
+      outstanding shares, or (iii) beneficial ownership of such entity.
+
+      "You" (or "Your") shall mean an individual or Legal Entity
+      exercising permissions granted by this License.
+
+      "Source" form shall mean the preferred form for making modifications,
+      including but not limited to software source code, documentation
+      source, and configuration files.
+
+      "Object" form shall mean any form resulting from mechanical
+      transformation or translation of a Source form, including but
+      not limited to compiled object code, generated documentation,
+      and conversions to other media types.
+
+      "Work" shall mean the work of authorship, whether in Source or
+      Object form, made available under the License, as indicated by a
+      copyright notice that is included in or attached to the work
+      (an example is provided in the Appendix below).
+
+      "Derivative Works" shall mean any work, whether in Source or Object
+      form, that is based on (or derived from) the Work and for which the
+      editorial revisions, annotations, elaborations, or other modifications
+      represent, as a whole, an original work of authorship. For the purposes
+      of this License, Derivative Works shall not include works that remain
+      separable from, or merely link (or bind by name) to the interfaces of,
+      the Work and Derivative Works thereof.
+
+      "Contribution" shall mean any work of authorship, including
+      the original version of the Work and any modifications or additions
+      to that Work or Derivative Works thereof, that is intentionally
+      submitted to Licensor for inclusion in the Work by the copyright owner
+      or by an individual or Legal Entity authorized to submit on behalf of
+      the copyright owner. For the purposes of this definition, "submitted"
+      means any form of electronic, verbal, or written communication sent
+      to the Licensor or its representatives, including but not limited to
+      communication on electronic mailing lists, source code control systems,
+      and issue tracking systems that are managed by, or on behalf of, the
+      Licensor for the purpose of discussing and improving the Work, but
+      excluding communication that is conspicuously marked or otherwise
+      designated in writing by the copyright owner as "Not a Contribution."
+
+      "Contributor" shall mean Licensor and any individual or Legal Entity
+      on behalf of whom a Contribution has been received by Licensor and
+      subsequently incorporated within the Work.
+
+   2. Grant of Copyright License. Subject to the terms and conditions of
+      this License, each Contributor hereby grants to You a perpetual,
+      worldwide, non-exclusive, no-charge, royalty-free, irrevocable
+      copyright license to reproduce, prepare Derivative Works of,
+      publicly display, publicly perform, sublicense, and distribute the
+      Work and such Derivative Works in Source or Object form.
+
+   3. Grant of Patent License. Subject to the terms and conditions of
+      this License, each Contributor hereby grants to You a perpetual,
+      worldwide, non-exclusive, no-charge, royalty-free, irrevocable
+      (except as stated in this section) patent license to make, have made,
+      use, offer to sell, sell, import, and otherwise transfer the Work,
+      where such license applies only to those patent claims licensable
+      by such Contributor that are necessarily infringed by their
+      Contribution(s) alone or by combination of their Contribution(s)
+      with the Work to which such Contribution(s) was submitted. If You
+      institute patent litigation against any entity (including a
+      cross-claim or counterclaim in a lawsuit) alleging that the Work
+      or a Contribution incorporated within the Work constitutes direct
+      or contributory patent infringement, then any patent licenses
+      granted to You under this License for that Work shall terminate
+      as of the date such litigation is filed.
+
+   4. Redistribution. You may reproduce and distribute copies of the
+      Work or Derivative Works thereof in any medium, with or without
+      modifications, and in Source or Object form, provided that You
+      meet the following conditions:
+
+      (a) You must give any other recipients of the Work or
+          Derivative Works a copy of this License; and
+
+      (b) You must cause any modified files to carry prominent notices
+          stating that You changed the files; and
+
+      (c) You must retain, in the Source form of any Derivative Works
+          that You distribute, all copyright, patent, trademark, and
+          attribution notices from the Source form of the Work,
+          excluding those notices that do not pertain to any part of
+          the Derivative Works; and
+
+      (d) If the Work includes a "NOTICE" text file as part of its
+          distribution, then any Derivative Works that You distribute must
+          include a readable copy of the attribution notices contained
+          within such NOTICE file, excluding those notices that do not
+          pertain to any part of the Derivative Works, in at least one
+          of the following places: within a NOTICE text file distributed
+          as part of the Derivative Works; within the Source form or
+          documentation, if provided along with the Derivative Works; or,
+          within a display generated by the Derivative Works, if and
+          wherever such third-party notices normally appear. The contents
+          of the NOTICE file are for informational purposes only and
+          do not modify the License. You may add Your own attribution
+          notices within Derivative Works that You distribute, alongside
+          or as an addendum to the NOTICE text from the Work, provided
+          that such additional attribution notices cannot be construed
+          as modifying the License.
+
+      You may add Your own copyright statement to Your modifications and
+      may provide additional or different license terms and conditions
+      for use, reproduction, or distribution of Your modifications, or
+      for any such Derivative Works as a whole, provided Your use,
+      reproduction, and distribution of the Work otherwise complies with
+      the conditions stated in this License.
+
+   5. Submission of Contributions. Unless You explicitly state otherwise,
+      any Contribution intentionally submitted for inclusion in the Work
+      by You to the Licensor shall be under the terms and conditions of
+      this License, without any additional terms or conditions.
+      Notwithstanding the above, nothing herein shall supersede or modify
+      the terms of any separate license agreement you may have executed
+      with Licensor regarding such Contributions.
+
+   6. Trademarks. This License does not grant permission to use the trade
+      names, trademarks, service marks, or product names of the Licensor,
+      except as required for reasonable and customary use in describing the
+      origin of the Work and reproducing the content of the NOTICE file.
+
+   7. Disclaimer of Warranty. Unless required by applicable law or
+      agreed to in writing, Licensor provides the Work (and each
+      Contributor provides its Contributions) on an "AS IS" BASIS,
+      WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or
+      implied, including, without limitation, any warranties or conditions
+      of TITLE, NON-INFRINGEMENT, MERCHANTABILITY, or FITNESS FOR A
+      PARTICULAR PURPOSE. You are solely responsible for determining the
+      appropriateness of using or redistributing the Work and assume any
+      risks associated with Your exercise of permissions under this License.
+
+   8. Limitation of Liability. In no event and under no legal theory,
+      whether in tort (including negligence), contract, or otherwise,
+      unless required by applicable law (such as deliberate and grossly
+      negligent acts) or agreed to in writing, shall any Contributor be
+      liable to You for damages, including any direct, indirect, special,
+      incidental, or consequential damages of any character arising as a
+      result of this License or out of the use or inability to use the
+      Work (including but not limited to damages for loss of goodwill,
+      work stoppage, computer failure or malfunction, or any and all
+      other commercial damages or losses), even if such Contributor
+      has been advised of the possibility of such damages.
+
+   9. Accepting Warranty or Additional Liability. While redistributing
+      the Work or Derivative Works thereof, You may choose to offer,
+      and charge a fee for, acceptance of support, warranty, indemnity,
+      or other liability obligations and/or rights consistent with this
+      License. However, in accepting such obligations, You may act only
+      on Your own behalf and on Your sole responsibility, not on behalf
+      of any other Contributor, and only if You agree to indemnify,
+      defend, and hold each Contributor harmless for any liability
+      incurred by, or claims asserted against, such Contributor by reason
+      of your accepting any such warranty or additional liability.
+
+   END OF TERMS AND CONDITIONS
+
+   APPENDIX: How to apply the Apache License to your work.
+
+      To apply the Apache License to your work, attach the following
+      boilerplate notice, with the fields enclosed by brackets "[]"
+      replaced with your own identifying information. (Don't include
+      the brackets!)  The text should be enclosed in the appropriate
+      comment syntax for the file format. We also recommend that a
+      file or class name and description of purpose be included on the
+      same "printed page" as the copyright notice for easier
+      identification within third-party archives.
+
+   Copyright [yyyy] [name of copyright owner]
+
+   Licensed under the Apache License, Version 2.0 (the "License");
+   you may not use this file except in compliance with the License.
+   You may obtain a copy of the License at
+
+       http://www.apache.org/licenses/LICENSE-2.0
+
+   Unless required by applicable law or agreed to in writing, software
+   distributed under the License is distributed on an "AS IS" BASIS,
+   WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+   See the License for the specific language governing permissions and
+   limitations under the License.
+
+</script></body></html>
